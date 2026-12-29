@@ -1,0 +1,6 @@
+{
+  "name": "MoodLens: Facial Expression Recognizer",
+  "description": "Upload a clear, front-facing photo and ask questions to recognize visible facial expressions across seven categories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

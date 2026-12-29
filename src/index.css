@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #FFFBEA;
+  --color-cream-soft: #FEF9E1;
+  --color-sun: #FACC15;
+  --color-sun-hover: #EAB308;
+  --color-sun-soft: #FEF3C7;
+  --color-ink: #1F2937;
+  --color-ink-muted: #57534E;
+  --color-line: #EFE3B8;
+}
+
+@layer base {
+  html {
+    background-color: #FFFBEA;
+    color: #1F2937;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FFFBEA;
+    color: #1F2937;
+    min-height: 100dvh;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dot-bounce {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.animate-msg-enter {
+  animation: msg-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dot-1 {
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+
+.animate-dot-2 {
+  animation: dot-bounce 1.2s ease-in-out 0.16s infinite;
+}
+
+.animate-dot-3 {
+  animation: dot-bounce 1.2s ease-in-out 0.32s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-msg-enter,
+  .animate-dot-1,
+  .animate-dot-2,
+  .animate-dot-3 {
+    animation: none;
+  }
+}
+
+/* Custom subtle warm scrollbar for chat messages */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: #E5D69E;
+  border-radius: 9999px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #D1BE7B;
+}
